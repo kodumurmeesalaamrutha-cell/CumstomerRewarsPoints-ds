@@ -1,35 +1,29 @@
 # 🏆 Customer Rewards Program - Spring Boot Application
 
-## 📌 Overview
+##Overview
 This is a Spring Boot REST API that calculates reward points for customers based on their purchase transactions over a period of time.
 
-The application calculates:
-- Monthly reward points per customer
-- Total reward points per customer
+## Features
+- Monthly reward calculation
+- Total reward points
+- Multiple customer support
+- Exception handling
+- Unit & integration tests
 
----
+## Reward Rules
+- 2 points per dollar above $100
+- 1 point per dollar between $50–$100
 
-## 📊 Reward Rules
-
-- 2 points for every dollar spent above $100
-- 1 point for every dollar spent between $50 and $100
-- 0 points for $50 or below
-
-### Example:
-$120 purchase →  
-(20 × 2) + (50 × 1) = 90 points
-
----
-
-## 🚀 API Endpoint
-
-### GET `/rewards`
-
+## API Endpoint
+GET /rewards`
 Returns reward points grouped by customer.
 
+## Tech Stack
+- Java 17
+- Spring Boot
+- JUnit 5
 ---
-
-## 📤 Sample Response
+##Sample Response
 
 ```json
 {

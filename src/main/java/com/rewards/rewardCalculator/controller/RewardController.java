@@ -34,6 +34,7 @@ public class RewardController {
                 new Transaction("C1", 120, LocalDate.of(2024, 1, 10)),
                 new Transaction("C1", 75, LocalDate.of(2024, 2, 12)),
                 new Transaction("C1", 200, LocalDate.of(2024, 3, 5)),
+                new Transaction("C1", 290, LocalDate.of(2024, 4, 9)),
 
                 new Transaction("C2", 50, LocalDate.of(2024, 1, 1)),
                 new Transaction("C2", 130, LocalDate.of(2024, 2, 20)),

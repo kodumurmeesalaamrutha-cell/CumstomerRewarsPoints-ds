@@ -1,11 +1,14 @@
 package com.rewards.rewardCalculator.service;
 
 import com.rewards.rewardCalculator.exception.InvalidTransactionException;
+import com.rewards.rewardCalculator.model.Transaction;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import java.time.LocalDate;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Unit tests for RewardService.
@@ -51,5 +54,23 @@ public class RewardServiceTest {
     void testNegativeAmountThrowsException() {
         assertThrows(InvalidTransactionException.class,
                 () -> rewardService.calculatePoints(-10));
+    }
+
+    @Test
+    void testMultipleCustomers() {
+        List<Transaction> txns = List.of(
+                new Transaction("C1", 120, LocalDate.of(2024,1,10)),
+                new Transaction("C2", 80, LocalDate.of(2024,2,10))
+        );
+
+        var result = rewardService.calculateRewards(txns);
+
+        assertTrue(result.containsKey("C1"));
+        assertTrue(result.containsKey("C2"));
+    }
+
+    @Test
+    void testZeroAmount() {
+        assertEquals(0, rewardService.calculatePoints(0));
     }
 }
