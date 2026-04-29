@@ -8,6 +8,6 @@ public class ApplicationController {
 
     @GetMapping("/")
     public String home() {
-        return "Application is running!";
+        return "Application is UP!";
     }
 }
